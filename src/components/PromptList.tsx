@@ -14,7 +14,7 @@ const PromptList: React.FC<PromptListProps> = ({ prompts }) => {
     <div className="space-y-4">
       {prompts.map((prompt, index) => (
         <div key={index} className="bg-gray-50 p-4 rounded-md shadow">
-          <p className="text-gray-800 mb-2">{prompt}</p>
+          <p className="text-gray-800 mb-2 break-words">{prompt}</p>
           <div className="flex justify-between items-center">
             <button
               onClick={() => copyToClipboard(prompt)}
