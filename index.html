@@ -1,10 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Vite + React + TS</title>
+    <meta name="theme-color" content="#0b0e16" />
+    <meta name="description" content="为 Midjourney 创作、比较和优化提示词的单页工作台。" />
+    <link rel="icon" href="./studio.svg" type="image/svg+xml" />
+    <title>Prompt Studio · Midjourney 提示词工作台</title>
+    <script>
+      try {
+        if (localStorage.getItem('prompt-studio:theme') === '"light"') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f2f5fa';
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <div id="root"></div>

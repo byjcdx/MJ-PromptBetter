@@ -1,11 +1,11 @@
-import React from 'react';
+import { Loader2 } from 'lucide-react';
+import type { Engine } from '../studio/generator';
 
-const LoadingSpinner: React.FC = () => {
+export default function LoadingSpinner({ engine, modelLabel }: { engine: Engine; modelLabel: string }) {
   return (
-    <div className="flex justify-center items-center py-8">
-      <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-indigo-600"></div>
-    </div>
+    <span className="generation-progress" role="status">
+      <Loader2 className="spinner" size={19} />
+      {engine === 'ai' ? (modelLabel ? `正在使用 ${modelLabel} 生成` : '正在生成，智谱模型繁忙时会自动尝试备选') : '正在整理创作方向和 Midjourney 参数'}
+    </span>
   );
-};
-
-export default LoadingSpinner;
+}
